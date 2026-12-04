@@ -4,21 +4,21 @@ const express = require("express");
 const connectDB = require("./config/database");
 const app = express();
 
-//Connect to MongoDB
-connectDB();
-
 //resolving dns errors
 const dns = require("dns");
 
 //Set DNS Server
 dns.setServers(['8.8.8.8']);
 
+//Connect to MongoDB
+connectDB();
 
-app.get('/api/health',(req,res)=>{
-    res.json({status:'ok'});
-});
+app.use(express.json());
+app.use("/api/recipe",require("./routes/recipeRoutes"));
 
 app.listen(PORT,()=>{
-    console.log(`Server is running on http://localhost:${PORT}/api/health`);
+    console.log(`Server is running on http://localhost:${PORT}/api/recipe`);
 });
+
+
 
