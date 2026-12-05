@@ -86,9 +86,41 @@ const updateRecipeByID = async(req,res)=>{
     }
 }
 
+//Find Recipe by ID and Delete - DELETE
+
+const deleteRecipeByID = async(req,res)=>{
+    try{
+        const {id} = req.params;
+        const recipe = await Recipe.findByIdAndDelete(id);
+
+        if(!recipe){
+            return res.status(404).json({
+                sucess:false,
+                message:"recipe not found"
+            });
+        }
+
+        res.json({
+            success:true,
+            message:"recipe deleted successfully",
+            data:{
+                recipe_id:id,
+                title:recipe.title
+            }
+        });
+    }
+    catch(err){
+        res.status(400).json({
+            sucess:false,
+            error:err.message
+        });
+    }
+}
+
 module.exports = {
     createRecipe,
     getAllRecipes,
     getRecipeByID,
-    updateRecipeByID
+    updateRecipeByID,
+    deleteRecipeByID
 };
