@@ -43,9 +43,36 @@ const getRecipeByID = async(req,res)=>{
         const recipe = await Recipe.findById(id);
 
         if(!recipe){
-            res.status(404).json({
+            return res.status(404).json({
                 success:false,
                 message:"Recipe not found"
+            });
+        }
+
+        res.json({recipe});
+    }
+    catch(err){
+        res.status(400).json({
+            success:false,
+            error:err.message
+        });
+    }
+}
+
+//Find recipe by id and update - PUT
+
+const updateRecipeByID = async(req,res)=>{
+    try{
+        const {id} = req.params;
+        const recipe = await Recipe.findByIdAndUpdate(id,req.body,{
+            new:true,
+            runValidators : true
+        });
+
+        if(!recipe){
+            return res.status(404).json({
+                success:false,
+                message:"recipe not found"
             });
         }
 
@@ -62,5 +89,6 @@ const getRecipeByID = async(req,res)=>{
 module.exports = {
     createRecipe,
     getAllRecipes,
-    getRecipeByID
+    getRecipeByID,
+    updateRecipeByID
 };
