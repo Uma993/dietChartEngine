@@ -1,5 +1,7 @@
 .list {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16em,20em));
+    gap: 12px;
+    padding: 20px;
+    justify-content:center;
 }

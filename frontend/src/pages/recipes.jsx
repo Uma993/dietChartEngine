@@ -9,7 +9,7 @@ function Recipes(){
 
 
     useEffect(()=>{
-        fetch(API_URL).then((res)=>res.json()).then((json)=>{console.log(json.recipe[0]);setItems(json.recipe);setLoaded(true)})},[]);
+        fetch(API_URL).then((res)=>res.json()).then((json)=>{setItems(json.recipe);setLoaded(true)})},[]);
 
 
     if(!dataIsLoaded){
