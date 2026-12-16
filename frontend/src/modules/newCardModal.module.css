@@ -20,15 +20,23 @@
     background:white;
     cursor:default;
     padding: 10px 10px;
+    overflow-y:auto;
+    height:70vh;
 }
 
 .close{
     color:black;
     float:right;
     font-weight:bold;
+    margin-right:10px;
 }
 
 .close:hover,
 .close:focus{
     cursor:pointer;
 }
+
+
+
+
+

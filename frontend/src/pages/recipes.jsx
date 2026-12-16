@@ -10,8 +10,8 @@ function Recipes(){
 
     useEffect(()=>{
         fetch(API_URL).then((res)=>res.json()).then((json)=>{setItems(json.recipe);setLoaded(true)})},[]);
-
-
+    
+    
     if(!dataIsLoaded){
         return(
             <div className={styles.card}>
@@ -29,8 +29,24 @@ function Recipes(){
         )
     }
 
+    async function createRecipe(items){
+        const res = await fetch(API_URL,{
+            method: "POST",
+            headers: {"Content-Type":"application/json"},
+            body: JSON.stringify(items),
+        });
+
+        const result = await res.json();
+        if(res.ok){
+            setItems(prev=>[...prev,result.data]);
+        }
+        else{
+            console.log(result.error);
+        }
+    }
+
     return(
-        <RecipeList recipes={items}></RecipeList>
+        <RecipeList recipes={items} onCreate = {createRecipe}></RecipeList>
     );
 }
 

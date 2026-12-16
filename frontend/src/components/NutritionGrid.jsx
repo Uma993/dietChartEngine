@@ -1,18 +1,26 @@
 import styles from '../modules/nutritionGrid.module.css';
 
 function NutritionGrid({nutrition,title}){
+
+    const totals = nutrition.reduce((acc,item)=>({
+        calories: acc.calories + item.Nutrition.calories,
+        protein: acc.protein + item.Nutrition.protein,
+        fat: acc.fat + item.Nutrition.fat,
+        carbs: acc.carbs + item.Nutrition.carbs
+    }),{calories:0,protein:0,fat:0,carbs:0});
+
     return(
         <>
             <h6>{title}</h6>
             <table className = {styles.grid}>
                 <thead>
                     <tr className = {styles.titles}>
-                    <th>Title</th>
-                    <th>quantity</th>
-                    <th>calories</th>
-                    <th>protein</th>
-                    <th>fat</th>
-                    <th>carbs</th>
+                        <th>Title</th>
+                        <th>quantity</th>
+                        <th>calories</th>
+                        <th>protein</th>
+                        <th>fat</th>
+                        <th>carbs</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -29,6 +37,15 @@ function NutritionGrid({nutrition,title}){
                         ))
                     }
                 </tbody>
+                <tfoot>
+                    <tr>
+                        <td colSpan="2">Total</td>
+                        <td>{totals.calories.toFixed(0)}</td>
+                        <td>{totals.protein.toFixed(0)}</td>
+                        <td>{totals.fat.toFixed(0)}</td>
+                        <td>{totals.carbs.toFixed(0)}</td>
+                    </tr>
+                </tfoot>
             </table>
         </>
     )

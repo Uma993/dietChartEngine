@@ -1,13 +1,15 @@
-import '../modules/newCardModal.module.css';
-
-function newCardModal(){
+import styles from '../modules/newCardModal.module.css';
+import CreateForm from './CreateForm';
+function NewCardModal({onClose,submit}){
     return(
         <div className = {styles.modal} onClick = {onClose}>
             <div className = {styles.modalContent} onClick ={(e)=>e.stopPropagation()}>
                 <span className={styles.close} onClick={onClose}>&times;</span>
+                <h6>Create new recipe</h6>
+                <CreateForm newRecipe = {submit}></CreateForm>
             </div>
         </div>
     );
 }
 
-export default newCardModal;
+export default NewCardModal;

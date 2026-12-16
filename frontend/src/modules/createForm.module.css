@@ -1,0 +1,30 @@
+.form{
+    padding: 10px 10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+}
+
+input{
+    border: 1px solid gray;
+    border-radius:10px;
+    height:30px;
+    width:200px;
+}
+
+.h6 {
+    font-size: 2rem;
+    font-weight: 300;
+    color:rgba(0, 0, 0, 0.721);
+    cursor:pointer;
+    padding:10px 10px;
+}
+
+.b{
+    border-radius:15px;
+    height:3em;
+    width:10em;
+    padding:10px 10px;
+    cursor:pointer;
+}
