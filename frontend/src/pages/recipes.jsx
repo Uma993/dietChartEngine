@@ -57,10 +57,33 @@ function Recipes(){
         if(res.ok){
             setItems(items.filter(result => result._id !== id));
         }
+        else{
+            console.log(result.error);
+        }
     }
 
+    async function updateRecipe(id,updatedItem){
+        const res = await fetch(`${API_URL}/${id}`,{
+            method: "PUT",
+            headers: {"Content-Type":"application/json"},
+            body: JSON.stringify(updatedItem),
+        });
+
+        const result = await res.json();
+        if(res.ok){
+            setItems(prev => 
+                prev.map(recipe => 
+                    recipe._id === id ? result.recipe : recipe
+                )
+            );
+        }
+        else{
+            console.log(result.error);
+        }
+    }
+    console.log("items:", items);
     return(
-        <RecipeList recipes={items} onCreate = {createRecipe} onDelete = {deleteRecipe}></RecipeList>
+        <RecipeList recipes={items} onCreate = {createRecipe} onDelete = {deleteRecipe} onUpdate = {updateRecipe}></RecipeList>
     );
 }
 

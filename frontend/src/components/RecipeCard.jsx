@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import styles from '../modules/recipeCard.module.css';
 import NutritionModal from './NutritionModal';
-function RecipeCard({recipe,deleteRecipe}){
+function RecipeCard({recipe,deleteRecipe,updateRecipe}){
 
     const [modalLoaded,setLoaded] = useState(false);
     
@@ -16,7 +16,7 @@ function RecipeCard({recipe,deleteRecipe}){
             </section>
 
             {modalLoaded &&(
-                <NutritionModal onClose = {()=>setLoaded(false)} entireRecipe = {recipe} deleteButton = {deleteRecipe}></NutritionModal>
+                <NutritionModal onClose = {()=>setLoaded(false)} entireRecipe = {recipe} deleteButton = {deleteRecipe} updateButton = {updateRecipe}></NutritionModal>
             )}
 
 

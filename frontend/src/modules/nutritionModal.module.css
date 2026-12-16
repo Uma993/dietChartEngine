@@ -43,3 +43,17 @@
 .deleteButton:focus{
     cursor:pointer;
 }
+
+.updateButton{
+    color:black;
+    float:left;
+    font-weight:bold;
+    margin-left:20px;
+}
+
+.updateButton:hover,
+.updateButton:focus{
+    cursor:pointer;
+}
+
+

@@ -64,7 +64,7 @@ const getRecipeByID = async(req,res)=>{
 const updateRecipeByID = async(req,res)=>{
     try{
         const {id} = req.params;
-        const recipe = await Recipe.findByIdAndUpdate(id,req.body,{
+        const recipe = await Recipe.findByIdAndUpdate(id,{$set: req.body},{
             new:true,
             runValidators : true
         });
