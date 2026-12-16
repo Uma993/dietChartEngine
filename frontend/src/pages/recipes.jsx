@@ -45,8 +45,22 @@ function Recipes(){
         }
     }
 
+    async function deleteRecipe(id){
+        const res = await fetch(`${API_URL}/${id}`,{
+            method:"DELETE",
+            headers: {"Content-Type":"application/json"},
+            body: JSON.stringify(items),
+        });
+
+        const result = await res.json();
+
+        if(res.ok){
+            setItems(items.filter(result => result._id !== id));
+        }
+    }
+
     return(
-        <RecipeList recipes={items} onCreate = {createRecipe}></RecipeList>
+        <RecipeList recipes={items} onCreate = {createRecipe} onDelete = {deleteRecipe}></RecipeList>
     );
 }
 

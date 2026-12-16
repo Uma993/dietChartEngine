@@ -32,3 +32,14 @@
 .close:focus{
     cursor:pointer;
 }
+
+.deleteButton{
+    color:black;
+    float:left;
+    font-weight:bold;
+}
+
+.deleteButton:hover,
+.deleteButton:focus{
+    cursor:pointer;
+}
