@@ -1,4 +1,4 @@
-import styles from '../modules/addCard.module.css';
+import styles from '../../modules/recipeModules/addCard.module.css';
 import NewCardModal from './NewCardModal';
 import {useState} from 'react';
 

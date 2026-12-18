@@ -1,4 +1,4 @@
-import styles from '../modules/newCardModal.module.css';
+import styles from '../../modules/recipeModules/newCardModal.module.css';
 import CreateForm from './CreateForm';
 function NewCardModal({onClose,submit,update,entireRecipe}){
     return(

@@ -1,4 +1,4 @@
-import styles from '../modules/createForm.module.css';
+import styles from '../../modules/recipeModules/createForm.module.css';
 import {useState,Fragment} from 'react';
 
 function CreateForm({newRecipe,entireRecipe,updateRecipe}){

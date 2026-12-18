@@ -1,4 +1,4 @@
-import styles from '../modules/nutritionGrid.module.css';
+import styles from '../../modules/recipeModules/nutritionGrid.module.css';
 
 function NutritionGrid({nutrition,title}){
 

@@ -1,0 +1,39 @@
+NavLink{
+    cursor:pointer;
+}
+
+.sideBar{
+    top:0;
+    left:0;
+    margin:0;
+    padding:0;
+    height:100%;
+    overflow:auto;
+    background-color:white;
+    position:fixed;
+    width:8%;
+}
+
+.recipeLink{
+    color:black;
+    display:block;
+    padding:10px 10px;
+    text-decoration:none;
+}
+
+.recipeLink.active{
+    background-color:green;
+    color:white;
+}
+
+.homePage{
+    color:black;
+    display:block;
+    padding:10px 10px;
+    text-decoration:none;
+}
+
+.homePage.active{
+    background-color:green;
+    color:white;
+}

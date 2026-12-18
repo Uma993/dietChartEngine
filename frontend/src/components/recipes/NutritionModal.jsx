@@ -1,4 +1,4 @@
-import styles from '../modules/nutritionModal.module.css';
+import styles from '../../modules/recipeModules/nutritionModal.module.css';
 import NutritionGrid from './NutritionGrid';
 import NewCardModal from './NewCardModal';
 import {useState} from 'react';

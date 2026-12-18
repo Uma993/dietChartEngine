@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import styles from '../modules/recipeCard.module.css';
+import styles from '../../modules/recipeModules/recipeCard.module.css';
 import NutritionModal from './NutritionModal';
 function RecipeCard({recipe,deleteRecipe,updateRecipe}){
 

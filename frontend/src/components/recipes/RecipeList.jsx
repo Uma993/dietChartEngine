@@ -1,4 +1,4 @@
-import styles from '../modules/recipeList.module.css';
+import styles from '../../modules/recipeModules/recipeList.module.css';
 import RecipeCard from './RecipeCard';
 import AddCard from './AddCard';
 function RecipeList({recipes, onCreate, onDelete, onUpdate}){

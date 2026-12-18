@@ -1,6 +1,6 @@
 import {useState,useEffect} from 'react';
-import styles from '../modules/loadScreen.module.css';
-import RecipeList from '../components/RecipeList';
+import styles from '../modules/recipeModules/loadScreen.module.css';
+import RecipeList from '../components/recipes/RecipeList';
 
 function Recipes(){
     const [items,setItems] = useState([]);
